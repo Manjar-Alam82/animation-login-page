@@ -1,0 +1,214 @@
+/* RESET */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, sans-serif;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #0a0f1e;
+}
+
+/* ----- BACKGROUND FLOATING BALLS ----- */
+.bg-animation .ball{
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+.b1{
+    width: 320px;
+    height: 320px;
+    background: #7c5cff;
+    top: -50px;
+    left: -70px;
+    animation-duration: 10s;
+}
+
+.b2{
+    width: 250px;
+    height: 250px;
+    background: #ff7ab6;
+    bottom: -60px;
+    right: -50px;
+    animation-duration: 13s;
+}
+
+.b3{
+    width: 200px;
+    height: 200px;
+    background: #4ed8d8;
+    top: 200px;
+    left: 65%;
+    animation-duration: 9s;
+}
+
+.b4{
+    width: 150px;
+    height: 150px;
+    background: #ffa86b;
+    top: 60%;
+    left: 20%;
+    animation-duration: 11s;
+}
+
+@keyframes float{
+    0%{ transform: translateY(0px) translateX(0px); }
+    50%{ transform: translateY(-60px) translateX(30px); }
+    100%{ transform: translateY(0px) translateX(0px); }
+}
+
+/* ----- LOGIN BOX ----- */
+.login-box{
+    width: 380px;
+    padding: 40px 35px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    color: #fff;
+    position: relative;
+    animation: popIn 0.9s ease forwards;
+    opacity: 0;
+}
+
+@keyframes popIn{
+    0%{ transform: scale(0.6); opacity: 0; }
+    100%{ transform: scale(1); opacity: 1; }
+}
+
+.login-box h2{
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* ----- INPUT BOX WITH SLIDE ANIMATION ----- */
+.input-box{
+    position: relative;
+    width: 100%;
+    margin: 22px 0;
+    animation: slideIn 0.8s forwards;
+    opacity: 0;
+}
+
+@keyframes slideIn{
+    0%{ transform: translateX(-40px); opacity: 0; }
+    100%{ transform: translateX(0); opacity: 1; }
+}
+
+.input-box input{
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    outline: none;
+    font-size: 15px;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.input-box input:focus{
+    border-color: #7c5cff;
+    box-shadow: 0 0 15px #7c5cff;
+}
+
+.input-box label{
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: rgba(255,255,255,0.6);
+    transition: .3s;
+    pointer-events: none;
+}
+
+.input-box input:focus + label,
+.input-box input:valid + label{
+    top: -7px;
+    left: 10px;
+    font-size: 12px;
+    color: #4ed8d8;
+}
+
+/* ----- BUTTON GLOW & RIPPLE EFFECT ----- */
+.btn{
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(90deg,#7c5cff,#4ed8d8);
+    position: relative;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.btn:hover{
+    transform: scale(1.05);
+}
+
+.btn:active{
+    transform: scale(0.98);
+}
+
+/* Button Ripple */
+.btn::after{
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    left: var(--x);
+    top: var(--y);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.btn:active::after{
+    width: 200px;
+    height: 200px;
+    opacity: 0.3;
+}
+
+/* Cursor position JS effect */
+.btn:hover{
+    animation: glowPulse 1.8s infinite;
+}
+
+@keyframes glowPulse{
+    0%{ box-shadow: 0 0 10px #7c5cff; }
+    50%{ box-shadow: 0 0 22px #4ed8d8; }
+    100%{ box-shadow: 0 0 10px #7c5cff; }
+}
+
+/* ----- LINKS ----- */
+.links{
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.links a{
+    color: #ccc;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.links a:hover{
+    color: #7c5cff;
+}
